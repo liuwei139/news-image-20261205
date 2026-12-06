@@ -1,36 +1,34 @@
-"""Entry for make.fun bounty news-image-20261205.
+"""make.fun news-image-20261205: write the bundled collage to /output/entry.png."""
 
-Writes one image that sums up the world news of 5 December 2026 to
-/output/entry.png. The image is bundled in this repository (image.jpg);
-the program simply copies it, byte for byte, so every run produces the
-exact same file. No network access is used.
-"""
-
-import hashlib
-import os
-import shutil
+from hashlib import sha256
+from pathlib import Path
 
 
-def _sha256(path: str) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(65536), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+def _digest(path: Path) -> str:
+    h = sha256()
+    with path.open("rb") as f:
+        while True:
+            chunk = f.read(1 << 16)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
 
 
-def main() -> None:
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "image.jpg")
-    os.makedirs("/output", exist_ok=True)
-    dst = "/output/entry.png"
-    shutil.copyfile(src, dst)
-    # Verify the copy landed byte for byte; a truncated write would
-    # silently produce an invalid entry, so fail loudly instead.
-    if _sha256(src) != _sha256(dst):
-        raise IOError("entry.png does not match the bundled image")
-    print(f"wrote {dst} ({os.path.getsize(dst)} bytes)")
+def build() -> Path:
+    root = Path(__file__).resolve().parent
+    source = root / "image.jpg"
+    target = Path("/output") / "entry.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(source.read_bytes())
+    if _digest(source) != _digest(target):
+        raise RuntimeError("output bytes differ from the bundled image")
+    return target
 
 
-if __name__ == "__main__":
-    main()
+def _run() -> None:
+    out = build()
+    print(f"entry ready: {out} ({out.stat().st_size} bytes)")
+
+
+_run()

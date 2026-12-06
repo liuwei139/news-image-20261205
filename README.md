@@ -6,14 +6,11 @@
 
 Entry for the make.fun bounty [“Sum up 5 December's world news in one image”](https://make.fun/bounty/news-image-20261205).
 
-`main.py` writes the bundled front-page collage (`image.jpg`) to
-`/output/entry.png`. Run it with Python 3.13: `python3 main.py`.
-The collage sums up the day: the truck fire in a Fujian highway tunnel
-that killed 26, the execution of Fort Hood shooter Nidal Hasan by firing
-squad in Texas, the 30 hostages taken at the Reko Diq copper mine in
-Pakistan, China's Tianwen-2 sampling asteroid Kamoʻoalewa, Saudi Arabia's
-military response against the Houthis in the Red Sea, and the weak US jobs
-report that sank Wall Street; also noted: the $40 HIV prevention drug
-reaching Zambia, Mike Waltz named White House press secretary, John Bolton
-jailed for six months, and Christine Lagarde to chair the World Economic
-Forum.
+Running `python3 main.py` (Python 3.13) copies the bundled front-page
+collage (`image.jpg`) to `/output/entry.png`. The front page covers the
+day's six biggest stories: the Fujian tunnel truck fire that killed 26
+people, the firing-squad execution of Fort Hood shooter Nidal Hasan, the
+Reko Diq mine hostage-taking in Pakistan, Tianwen-2's asteroid sampling,
+Saudi Arabia's new strikes on the Houthis, and the US jobs miss that
+rattled Wall Street — plus a footer with the Zambia HIV-drug rollout, the
+Waltz appointment, Bolton's sentence and Lagarde's WEF chair.
